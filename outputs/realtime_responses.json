@@ -1,0 +1,37 @@
+[
+  {
+    "prediction_label": "person",
+    "confidence": 0.9088,
+    "processing_time_ms": 50.0,
+    "model_used": "ResNet50_Quantized",
+    "client_latency_ms": 2091.970205307007
+  },
+  {
+    "prediction_label": "person",
+    "confidence": 0.987,
+    "processing_time_ms": 50.0,
+    "model_used": "ResNet50_Quantized",
+    "client_latency_ms": 2079.9918174743652
+  },
+  {
+    "prediction_label": "person",
+    "confidence": 0.9763,
+    "processing_time_ms": 50.0,
+    "model_used": "ResNet50_Quantized",
+    "client_latency_ms": 2070.0011253356934
+  },
+  {
+    "prediction_label": "person",
+    "confidence": 0.8796,
+    "processing_time_ms": 50.0,
+    "model_used": "ResNet50_Quantized",
+    "client_latency_ms": 2083.2996368408203
+  },
+  {
+    "prediction_label": "car",
+    "confidence": 0.8719,
+    "processing_time_ms": 50.0,
+    "model_used": "ResNet50_Quantized",
+    "client_latency_ms": 2072.2060203552246
+  }
+]

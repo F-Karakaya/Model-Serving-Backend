@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # The Redis Broker and Backend
+  redis:
+    image: redis:6-alpine
+    container_name: model_serving_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./docker/redis.conf:/usr/local/etc/redis/redis.conf
+    command: [ "redis-server", "/usr/local/etc/redis/redis.conf" ]
+
+  # The FastAPI Application
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: model_serving_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../app:/app/app
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - LOG_LEVEL=INFO
+    depends_on:
+      - redis
+
+  # The Celery Worker
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: model_serving_worker
+    command: celery -A app.workers.celery_app worker --loglevel=info
+    volumes:
+      - ../app:/app/app
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      - redis
+      - api # Wait for API just to be safe, though not strictly required

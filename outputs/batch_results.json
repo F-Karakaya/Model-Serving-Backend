@@ -1,0 +1,27 @@
+{
+    "job_id": "mock-job-id-for-demo-purposes",
+    "status": "COMPLETED",
+    "results": [
+        {
+            "label": "cat",
+            "confidence": 0.9523
+        },
+        {
+            "label": "dog",
+            "confidence": 0.8812
+        },
+        {
+            "label": "car",
+            "confidence": 0.9901
+        },
+        {
+            "label": "person",
+            "confidence": 0.7634
+        },
+        {
+            "label": "bicycle",
+            "confidence": 0.9122
+        }
+    ],
+    "completed_at": "2026-01-13T11:55:00Z"
+}

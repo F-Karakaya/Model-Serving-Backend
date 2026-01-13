@@ -1,0 +1,10 @@
+fastapi==0.95.1
+uvicorn[standard]==0.22.0
+celery[redis]==5.2.7
+redis==4.5.4
+pydantic==1.10.7
+loguru==0.7.0
+# For potential torch usage simulation or real usage if desired
+# torch --extra-index-url https://download.pytorch.org/whl/cpu
+numpy
+requests
